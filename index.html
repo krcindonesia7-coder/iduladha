@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hari Raya Idul Adha</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b,#14532d);
+    color:white;
+    overflow-x:hidden;
+}
+
+header{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+    position:relative;
+}
+
+header::before{
+    content:'';
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:rgba(255,255,255,0.05);
+    border-radius:50%;
+    top:-100px;
+    right:-100px;
+    filter:blur(10px);
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    max-width:900px;
+}
+
+.logo{
+    width:130px;
+    height:130px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.08);
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:2px solid rgba(255,255,255,0.2);
+    box-shadow:0 0 30px rgba(255,255,255,0.1);
+    margin-bottom:25px;
+}
+
+.logo i{
+    font-size:60px;
+    color:#facc15;
+}
+
+h1{
+    font-size:60px;
+    margin-bottom:15px;
+    font-weight:700;
+}
+
+h1 span{
+    color:#facc15;
+}
+
+p{
+    font-size:18px;
+    line-height:1.8;
+    color:#d1d5db;
+}
+
+.button-group{
+    margin-top:35px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.btn-primary{
+    background:#facc15;
+    color:#111827;
+}
+
+.btn-primary:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 20px rgba(250,204,21,0.3);
+}
+
+.btn-secondary{
+    background:rgba(255,255,255,0.1);
+    color:white;
+    border:1px solid rgba(255,255,255,0.2);
+}
+
+.btn-secondary:hover{
+    background:white;
+    color:#111827;
+}
+
+.section{
+    padding:80px 20px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title h2{
+    font-size:40px;
+    color:#facc15;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    padding:30px;
+    border-radius:25px;
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.card i{
+    font-size:45px;
+    margin-bottom:20px;
+    color:#facc15;
+}
+
+.card h3{
+    margin-bottom:10px;
+    font-size:24px;
+}
+
+.countdown{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-top:40px;
+}
+
+.time-box{
+    background:rgba(255,255,255,0.08);
+    width:120px;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+}
+
+.time-box h3{
+    font-size:40px;
+    color:#facc15;
+}
+
+.time-box span{
+    font-size:14px;
+    color:#d1d5db;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:rgba(0,0,0,0.3);
+    color:#d1d5db;
+}
+
+@media(max-width:768px){
+    h1{
+        font-size:40px;
+    }
+
+    p{
+        font-size:16px;
+    }
+}
+
+
+@keyframes floating{
+    0%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-15px);
+    }
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+@keyframes glow{
+    0%{
+        box-shadow:0 0 10px rgba(250,204,21,0.2);
+    }
+    50%{
+        box-shadow:0 0 40px rgba(250,204,21,0.7);
+    }
+    100%{
+        box-shadow:0 0 10px rgba(250,204,21,0.2);
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.logo{
+    animation:floating 4s ease-in-out infinite, glow 3s infinite;
+}
+
+h1{
+    animation:fadeIn 1.2s ease;
+}
+
+p{
+    animation:fadeIn 1.8s ease;
+}
+
+.button-group{
+    animation:fadeIn 2.2s ease;
+}
+
+.card:nth-child(1){
+    animation:fadeIn 1s ease;
+}
+
+.card:nth-child(2){
+    animation:fadeIn 1.5s ease;
+}
+
+.card:nth-child(3){
+    animation:fadeIn 2s ease;
+}
+
+.time-box{
+    animation:floating 3s ease-in-out infinite;
+}
+
+body::after{
+    content:'';
+    position:fixed;
+    width:700px;
+    height:700px;
+    background:radial-gradient(circle, rgba(250,204,21,0.15), transparent 70%);
+    top:-200px;
+    left:-200px;
+    z-index:-1;
+    animation:floating 8s ease-in-out infinite;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="logo">
+            <i class="fa-solid fa-mosque"></i>
+        </div>
+
+        <h1>Selamat Hari Raya <span>Idul Adha</span></h1>
+
+        <p>
+            Semoga Hari Raya Idul Adha membawa keberkahan,
+            kebahagiaan, dan mempererat tali persaudaraan.
+            Mari berbagi kebaikan dan menebar cinta kasih kepada sesama.
+        </p>
+    </div>
+</header>
+
+<section class="section" id="makna">
+    <div class="section-title">
+        <h2>Makna Idul Adha</h2>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <i class="fa-solid fa-heart"></i>
+            <h3>Keikhlasan</h3>
+            <p>
+                Idul Adha mengajarkan tentang keikhlasan dan ketakwaan kepada Allah SWT.
+            </p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-hand-holding-heart"></i>
+            <h3>Berbagi</h3>
+            <p>
+                Momen untuk berbagi rezeki kepada sesama melalui ibadah kurban.
+            </p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-users"></i>
+            <h3>Persaudaraan</h3>
+            <p>
+                Mempererat hubungan keluarga, sahabat, dan masyarakat.
+            </p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 - Program Hari Raya Idul Adha Modern
+</footer>
+
+<script>
+const targetDate = new Date('June 7, 2026 00:00:00').getTime();
+
+const countdown = setInterval(() => {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById('days').innerHTML = days;
+    document.getElementById('hours').innerHTML = hours;
+    document.getElementById('minutes').innerHTML = minutes;
+    document.getElementById('seconds').innerHTML = seconds;
+
+    if(distance < 0){
+        clearInterval(countdown);
+        document.querySelector('.countdown').innerHTML = `
+            <h2 style="color:#facc15;text-align:center;">
+                Selamat Hari Raya Idul Adha 🌙
+            </h2>
+        `;
+    }
+},1000);
+</script>
+
+</body>
+</html>
+```
